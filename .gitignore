@@ -1,6 +1,21 @@
 # ไฟล์บันทึกการทำงานกับ Claude (เก็บไว้ในเครื่อง ไม่ขึ้น GitHub)
 CLAUDE.md
+Portfolio_Master.md
+CLAUDE.local.md
+.claude/
 
 # ไฟล์ขยะของระบบ
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# ต้นฉบับภาพขนาดใหญ่ (เก็บในเครื่อง)
+*.psd
+*.clip
+*.kra
+
+# ไฟล์บีบอัด
+*.zip
+
+# ภาพร่างจาก Claude (เก็บในเครื่อง)
+Claude outputs/

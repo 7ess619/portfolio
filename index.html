@@ -12,6 +12,14 @@
   <meta property="og:locale" content="th_TH">
   <meta property="og:title" content="อินทุอร ธีรางกูร | Portfolio">
   <meta property="og:description" content="UX/UI · Front-end · Character & Game art">
+  <meta property="og:site_name" content="อินทุอร ธีรางกูร">
+  <meta property="og:url" content="https://7ess619.github.io/portfolio/">
+  <!-- og:image ต้องเป็นที่อยู่เต็ม (ระบบพรีวิวลิงก์อ่านจากเว็บจริง) ใช้ได้หลังขึ้น GitHub Pages -->
+  <meta property="og:image" content="https://7ess619.github.io/portfolio/img/home/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ภาพวาด Vio ตัวละครตัวแทนของอินทุอร ข้างภาพวาดอิงตัวจริงของอินทุอร">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%236d28d9'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,38 +29,49 @@
 <body>
   <header class="top">
     <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span><span id="site-name" class="sk"></span></a>
+    <nav class="site-nav" aria-label="หมวดผลงาน">
+      <a href="build.html">Build</a>
+      <a href="art.html">Art</a>
+    </nav>
     <button class="theme-btn" id="theme-btn" type="button"></button>
   </header>
 
   <main>
-    <section class="about" aria-labelledby="about-h">
-      <div class="about-side">
-        <div class="avatar-wrap">
-          <div class="avatar" id="avatar" role="button" tabindex="0">
-            <span class="flip-inner" id="flip-inner"></span>
-          </div>
-        </div>
+    <!-- จอแรก: banner ภาพปกเต็มความกว้าง ข้อความวางทับฝั่งซ้ายบนพื้นไล่ดำ (ภาพที่ about.art ใน data.js) -->
+    <section class="hero" aria-labelledby="about-h">
+      <figure class="hero-art" id="about-art" hidden></figure>
+      <div class="hero-text">
+        <p class="kicker sk" id="kicker"></p>
+        <h1 id="about-h" class="sk"></h1>
+        <p class="tagline sk" id="tagline"></p>
+        <p class="hero-note" id="hero-note" hidden></p>
         <div class="actions">
           <a class="btn-primary sk" id="cta" href="#"></a>
           <a class="btn-secondary" id="resume" href="#" hidden></a>
           <a class="email-text sk" id="email-text" href="#"></a>
         </div>
       </div>
-      <div class="about-main">
-        <p class="kicker sk" id="kicker"></p>
-        <h1 id="about-h" class="sk"></h1>
-        <p class="tagline sk" id="tagline"></p>
-        <p class="bio sk" id="bio"></p>
-        <dl class="facts sk" id="facts"></dl>
-        <details class="more-info" id="more-info" hidden>
-          <summary id="more-summary"></summary>
-          <dl class="facts" id="facts-more"></dl>
-        </details>
-      </div>
     </section>
+    <p class="bio hero-bio sk" id="bio"></p>
 
     <h2 class="section-title sk" id="works-title"></h2>
     <section class="paths" id="paths" aria-label="ผลงาน"></section>
+
+    <!-- ข้อมูลสรุป (การศึกษา เครื่องมือ ฯลฯ) อยู่ใต้ผลงาน ให้จอแรกเห็นงานก่อน -->
+    <section class="about-more" aria-labelledby="about-more-h">
+      <h2 class="section-title" id="about-more-h"></h2>
+      <!-- รูปโปรไฟล์ (สลับภาพได้) ย้ายมาอยู่ส่วนนี้ เพราะจอแรกเป็น banner -->
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar" role="button" tabindex="0">
+          <span class="flip-inner" id="flip-inner"></span>
+        </div>
+      </div>
+      <dl class="facts sk" id="facts"></dl>
+      <details class="more-info" id="more-info" hidden>
+        <summary id="more-summary"></summary>
+        <dl class="facts" id="facts-more"></dl>
+      </details>
+    </section>
   </main>
 
   <footer class="foot">

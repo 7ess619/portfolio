@@ -3,26 +3,42 @@
   var root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
 
+  // เบราว์เซอร์ตัดคำไทยเอง และบางคำมันตัดผิดกลางคำ (เช่น "ธีรา/งกูร")
+  // แก้โดยคั่นตัวอักษรในคำนั้นด้วย word joiner (U+2060) ซึ่งมองไม่เห็นและห้ามตัด
+  // อยากเพิ่มคำ: แก้ที่ ui.keepTogether ใน data.js ที่เดียว
+  function keep(text) {
+    var list = (S.ui && S.ui.keepTogether) || [];
+    var out = String(text == null ? "" : text);
+    for (var i = 0; i < list.length; i++) {
+      // คั่นด้วย word joiner เฉพาะหลังตัวที่ยืนเองได้ ไม่คั่นหน้าสระบน-ล่างหรือวรรณยุกต์ ไม่งั้นรูปสระจะเพี้ยน
+      out = out.split(list[i]).join(list[i].replace(/(.)(?=[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])/g, "$1\u2060"));
+    }
+    return out;
+  }
+
   // ---------- เนื้อหา ----------
   document.title = S.name + " | Portfolio";
-  $("site-name").textContent = S.name;
+  $("site-name").textContent = keep(S.name);
   var A = S.about;
   $("kicker").textContent = A.heading;
-  $("about-h").textContent = S.name;
-  $("tagline").textContent = A.tagline;
+  $("about-h").textContent = keep(S.name);
+  $("tagline").textContent = keep(A.tagline);
   if (S.resume && S.resume.href) {
     var rb = $("resume");
     rb.textContent = S.resume.label;
     rb.href = S.resume.href;
     rb.hidden = false;
   }
-  $("bio").textContent = A.bio;
+  $("bio").textContent = keep(A.bio);
   // ---------- รูปโปรไฟล์: สลับหลายภาพ (ภาพแรกค้างนานสุด) ----------
   var AV = A.avatar;
   var flipBtn = $("avatar");
   var inner = $("flip-inner");
   flipBtn.setAttribute("aria-label", AV.label);
-  var faces = AV.slides.map(function (s) {
+  // สไลด์ที่ยังไม่มีภาพจะไม่แสดง (ถ้าไม่มีภาพเลย แสดงสไลด์แรกเป็นข้อความ)
+  var slides = AV.slides.filter(function (s) { return s.image; });
+  if (!slides.length) slides = AV.slides.slice(0, 1);
+  var faces = slides.map(function (s) {
     var f = document.createElement("span");
     f.className = "face";
     if (s.image) {
@@ -30,6 +46,7 @@
       var im = new Image();
       im.alt = s.alt || "";
       im.onload = function () { f.classList.remove("loading"); };
+      im.onerror = function () { f.classList.remove("loading"); f.textContent = s.label || ""; };
       im.src = s.image;
       f.appendChild(im);
     } else {
@@ -84,7 +101,7 @@
         go(n);
       }
       timer = setTimeout(loop, 520); // รอเปลี่ยนภาพเสร็จ แล้วนับเวลาค้างของภาพใหม่
-    }, AV.slides[current].hold || 3000);
+    }, slides[current].hold || 3000);
   }
   // กดเองได้เสมอ (ไปภาพถัดไป) และเริ่มนับรอบใหม่
   flipBtn.addEventListener("click", function () {
@@ -107,12 +124,40 @@
   }
   moreEl.addEventListener("toggle", setMoreLabel);
   setMoreLabel();
+  // ภาพเด่นจอแรก
+  // ภาพ banner: image = แนวนอน (จอกว้าง) / imageMobile = แนวตั้ง (มือถือ) ไม่มีภาพ = พื้นเข้มอย่างเดียว
+  if (A.art && A.art.image) {
+    var fig = $("about-art");
+    var pc = document.createElement("picture");
+    if (A.art.imageMobile) {
+      var srcM = document.createElement("source");
+      srcM.media = "(max-width: 720px)";
+      srcM.srcset = A.art.imageMobile;
+      pc.appendChild(srcM);
+    }
+    var artImg = new Image();
+    artImg.alt = A.art.alt || "";
+    artImg.decoding = "async";
+    artImg.onerror = function () { fig.hidden = true; };
+    artImg.src = A.art.image;
+    pc.appendChild(artImg);
+    fig.appendChild(pc);
+    fig.hidden = false;
+  }
+  $("about-more-h").textContent = S.ui.aboutMore;
+  // ข้อมูลที่ใส่ hero: true ขึ้นในจอแรก (บรรทัดเดียวใต้ bio) แทนที่จะอยู่ในรายการด้านล่าง
+  var heroFacts = A.facts.filter(function (f) { return f.hero; });
+  if (heroFacts.length) {
+    $("hero-note").textContent = heroFacts.map(function (f) { return f.label + " · " + f.value; }).join("   ");
+    $("hero-note").hidden = false;
+  }
   A.facts.forEach(function (f) {
+    if (f.hero) return;
     var row = document.createElement("div");
     var dt = document.createElement("dt");
     var dd = document.createElement("dd");
     dt.textContent = f.label;
-    dd.textContent = f.value;
+    dd.textContent = keep(f.value);
     row.appendChild(dt);
     row.appendChild(dd);
     (f.more ? $("facts-more") : $("facts")).appendChild(row);
@@ -124,20 +169,22 @@
   $("email-text").textContent = S.cta.href.replace("mailto:", "");
   $("email-text").href = S.cta.href;
   $("works-title").textContent = S.ui.works;
-  $("note").textContent = S.note;
+  $("note").textContent = keep(S.note);
 
   function thumb(item) {
     var a = document.createElement("a");
     a.className = "thumb";
     a.href = item.href;
+    // ยังไม่มีภาพ = โชว์ช่องพรีวิว "ยังไม่ใส่ภาพ" ไว้ก่อน การ์ดทุกใบจะได้สูงเท่ากันและกวาดตาอ่านง่าย
     var ph = document.createElement("div");
     ph.className = "ph";
     if (item.image) {
-      // skeleton กะพริบระหว่างรอภาพโหลด
-      ph.classList.add("loading");
+      ph.classList.add("loading"); // skeleton กะพริบระหว่างรอภาพโหลด
       var img = new Image();
       img.alt = item.imageAlt || "";
       img.onload = function () { ph.classList.remove("loading"); };
+      // ไฟล์ภาพหาย/โหลดไม่ขึ้น: กลับไปเป็นช่องพรีวิว ไม่โชว์ไอคอนรูปแตก
+      img.onerror = function () { ph.classList.remove("loading"); ph.textContent = S.ui.placeholder; };
       img.src = item.image;
       ph.appendChild(img);
     } else {
@@ -146,7 +193,7 @@
     function line(cls, text) {
       var el = document.createElement("span");
       el.className = cls;
-      el.textContent = text;
+      el.textContent = keep(text);
       return el;
     }
     a.appendChild(ph);
@@ -163,9 +210,9 @@
     head.className = "path-head";
     head.href = p.href;
     var h = document.createElement("h3");
-    h.textContent = p.title;
+    h.textContent = keep(p.title);
     var d = document.createElement("p");
-    d.textContent = p.desc;
+    d.textContent = keep(p.desc);
     var more = document.createElement("span");
     more.className = "more";
     more.textContent = S.ui.viewAll;
@@ -186,8 +233,7 @@
     var a = document.createElement("a");
     a.href = l.href;
     a.textContent = l.label;
-    a.target = "_blank";
-    a.rel = "noopener";
+    if (l.href.indexOf("mailto:") !== 0) { a.target = "_blank"; a.rel = "noopener"; } // ลิงก์อีเมลไม่ต้องเปิดแท็บใหม่
     li.appendChild(a);
     $("links").appendChild(li);
   });
@@ -211,7 +257,13 @@
     barMetas.forEach(function (m) { m.setAttribute("content", c); });
   }
   function label() {
-    btn.textContent = isDark() ? S.ui.themeToLight : S.ui.themeToDark;
+    // ข้อความอยู่ใน span เพื่อให้จอแคบซ่อนเฉพาะข้อความเหลือไอคอนได้ (ยังอยู่ใน DOM โปรแกรมอ่านหน้าจอจึงยังอ่านออก)
+    btn.textContent = "";
+    var lb = document.createElement("span");
+    lb.className = "theme-btn-text";
+    lb.textContent = isDark() ? S.ui.themeToLight : S.ui.themeToDark;
+    btn.appendChild(lb);
+    btn.title = lb.textContent; // จอแคบเหลือแต่ไอคอน คนใช้เมาส์ชี้ค้างแล้วจะเห็นว่าปุ่มนี้ทำอะไร
     paintBrowserBar();
   }
   btn.addEventListener("click", function () {

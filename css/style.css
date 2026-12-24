@@ -5,6 +5,8 @@
   --text: #1f1f23;
   --muted: #55555e;
   --line: #d4d4d8;
+  --line-strong: #8a8a93; /* ขอบของสิ่งที่กดได้ ต้องเห็นชัดกว่าเส้นคั่นทั่วไป (ผ่าน 3:1) */
+  --on-frame-muted: #55555e; /* ข้อความรองบนกรอบพื้นขาว ใช้ค่านี้ทั้งสองโหมด (--muted โหมดมืดบนขาวได้แค่ 2.56:1) */
   --skeleton: #e4e4e7;
   --accent: #6d28d9;
   --on-accent: #ffffff;
@@ -19,6 +21,7 @@
     --text: #f4f4f5;
     --muted: #a1a1aa;
     --line: #3f3f46;
+    --line-strong: #6b6b75;
     --skeleton: #303035;
     --accent: #facc15;
     --on-accent: #1c1c1f;
@@ -32,6 +35,7 @@
   --text: #f4f4f5;
   --muted: #a1a1aa;
   --line: #3f3f46;
+  --line-strong: #6b6b75;
   --skeleton: #303035;
   --accent: #facc15;
   --on-accent: #1c1c1f;
@@ -93,20 +97,81 @@ main,
   background: var(--accent);
 }
 
+/* เมนูหมวดบนหัวเว็บ: ข้ามจาก Build ไป Art ได้ทุกหน้า ไม่ต้องกลับหน้าแรกก่อน */
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  font-size: .95rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+/* หมวดที่กำลังดูอยู่: เข้มขึ้นและขีดเส้นใต้ ไม่บอกด้วยสีอย่างเดียว คนตาบอดสีจึงยังเห็น
+   หน้า build.html/art.html เอง = aria-current="page" ส่วนหน้าย่อยในหมวด = "true" */
+.site-nav a[aria-current] {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
 .theme-btn {
   font: inherit;
   font-size: .9rem;
   color: var(--muted);
   background: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   padding: .35rem .9rem;
   cursor: pointer;
+  /* ตรึงความกว้างไว้ ปุ่มจะได้ไม่หด-ขยายตอนข้อความเปลี่ยนจาก "โหมดมืด" เป็น "โหมดสว่าง" */
+  min-width: 8.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  flex: none;
 }
 
 .theme-btn:hover {
   color: var(--text);
   border-color: var(--text);
+}
+
+/* ไอคอนหน้าปุ่มสลับโหมด: รูปพระจันทร์ตอนอยู่โหมดสว่าง (กดแล้วไปมืด) และรูปดวงอาทิตย์ตอนอยู่โหมดมืด
+   แยกสามบล็อกแบบเดียวกับชุดสีด้านบน เพราะโหมดมาได้ทั้งจากที่ผู้ชมเลือกเองและจากค่าของเครื่อง */
+.theme-btn::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20.5%2014.3A8.6%208.6%200%200%201%209.7%203.5a8.6%208.6%200%201%200%2010.8%2010.8Z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20.5%2014.3A8.6%208.6%200%200%201%209.7%203.5a8.6%208.6%200%201%200%2010.8%2010.8Z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M12%202v2M12%2020v2M4.9%204.9l1.4%201.4M17.7%2017.7l1.4%201.4M2%2012h2M20%2012h2M4.9%2019.1l1.4-1.4M17.7%206.3l1.4-1.4%27%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M12%202v2M12%2020v2M4.9%204.9l1.4%201.4M17.7%2017.7l1.4%201.4M2%2012h2M20%2012h2M4.9%2019.1l1.4-1.4M17.7%206.3l1.4-1.4%27%2F%3E%3C%2Fsvg%3E");
+  }
+}
+
+:root[data-theme="dark"] .theme-btn::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M12%202v2M12%2020v2M4.9%204.9l1.4%201.4M17.7%2017.7l1.4%201.4M2%2012h2M20%2012h2M4.9%2019.1l1.4-1.4M17.7%206.3l1.4-1.4%27%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M12%202v2M12%2020v2M4.9%204.9l1.4%201.4M17.7%2017.7l1.4%201.4M2%2012h2M20%2012h2M4.9%2019.1l1.4-1.4M17.7%206.3l1.4-1.4%27%2F%3E%3C%2Fsvg%3E");
+}
+
+:root[data-theme="light"] .theme-btn::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20.5%2014.3A8.6%208.6%200%200%201%209.7%203.5a8.6%208.6%200%201%200%2010.8%2010.8Z%27%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20.5%2014.3A8.6%208.6%200%200%201%209.7%203.5a8.6%208.6%200%201%200%2010.8%2010.8Z%27%2F%3E%3C%2Fsvg%3E");
 }
 
 .about {
@@ -381,7 +446,7 @@ main,
 .thumbs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr; /* ทุกแถวสูงเท่ากัน ไม่ว่าการ์ดไหนมีป้ายสถานะหรือไม่ */
+  grid-auto-rows: auto; /* แถวสูงตามเนื้อหา: จอ 721px ขึ้นไปความสูงบล็อกข้อความตรึงที่ .thumb มือถือการ์ดในแถวเดียวกันใช้แถวร่วมกัน (subgrid) */
   gap: .75rem;
 }
 
@@ -415,7 +480,7 @@ main,
 .thumb-role {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2; /* ยาวเกิน 2 บรรทัดจะตัดเป็น … ไม่ดันการ์ดให้สูงไม่เท่ากัน */
+  -webkit-line-clamp: 2; /* ยาวเกิน 2 บรรทัดจะตัดเป็น … ไม่ดันการ์ดให้สูงไม่เท่ากัน (จอ ≤ 900px ได้ 3 บรรทัด, ≤ 400px ได้ 4 ดูท้ายไฟล์) */
   overflow: hidden;
   font-size: .8rem;
   line-height: 1.5;
@@ -760,7 +825,8 @@ main,
 .variant-note { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
 .variant-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .75rem; }
 .variant-label { color: var(--muted); font-size: .9rem; }
-.variant-select { font: inherit; font-size: .95rem; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; cursor: pointer; }
+/* พื้นเป็น --bg เพราะขอบเทียบกับ --surface ในโหมดมืดได้แค่ 2.86:1 */
+.variant-select { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; padding: .4rem .8rem; cursor: pointer; }
 .variant-select:hover { border-color: var(--text); }
 .variant-preview { display: block; max-width: 100%; margin: 0 0 .75rem; border-radius: 8px; border: 1px solid var(--line); }
 
@@ -780,10 +846,14 @@ main,
 .art-piece .art-bare, .art-piece .art-frame { margin: 0 auto; max-width: 44rem; } /* ค่าเริ่มต้น: ไม่ใหญ่เต็มคอลัมน์ (ตั้ง maxWidth ต่อภาพใน data.js ทับได้) */
 .art-piece .art-bare img, .art-piece .art-frame img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; }
 /* แถบลิงก์ข้ามส่วนบนหน้า Art */
-.art-jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; gap: .5rem; overflow-x: auto; margin: 0 0 1.5rem; padding: .6rem 0; background: var(--bg); border-bottom: 1px solid var(--line); } /* แถบลิงก์ข้ามส่วนติดอยู่ด้านบนตอนเลื่อน */
-.art-jump a { flex: none; white-space: nowrap; display: inline-block; padding: .25rem .95rem; color: var(--muted); font-size: .9rem; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; }
-.art-jump a:hover { color: var(--text); border-color: var(--text); }
+.art-jump,
+.work-jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; gap: .5rem; overflow-x: auto; margin: 0 0 1.5rem; padding: .6rem 0; background: var(--bg); border-bottom: 1px solid var(--line); } /* แถบลิงก์ข้ามส่วนติดอยู่ด้านบนตอนเลื่อน */
+.art-jump a,
+.work-jump a { flex: none; white-space: nowrap; display: inline-block; padding: .25rem .95rem; color: var(--muted); font-size: .9rem; text-decoration: none; border: 1px solid var(--line-strong); border-radius: 999px; }
+.art-jump a:hover,
+.work-jump a:hover { color: var(--text); border-color: var(--text); }
 .art-flow { scroll-margin-top: 4.5rem; } /* เว้นที่ให้แถบลิงก์ที่ติดอยู่ด้านบน */
+.work-section[id] { scroll-margin-top: 4.5rem; } /* เว้นที่ให้แถบลิงก์ที่ติดอยู่ด้านบน */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .art-row { display: flex; align-items: flex-start; gap: .75rem; }
 .art-row-cell { min-width: 0; }
@@ -805,13 +875,25 @@ main,
 .work-detail.art-spread { max-width: none; } /* มีภาพกว้าง: ใช้ความกว้างเต็มเท่า header/footer ไม่ชิดซ้ายเป็นแถบแคบ (ทำให้หน้าดูไม่อยู่กึ่งกลาง) */
 .work-gallery .art-frame { padding: .4rem; }
 .work-gallery .art-pad img { border-radius: 6px; }
+.work-gallery figcaption { margin: .5rem .2rem 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+/* กรอบภาพเป็นพื้นขาวทั้งสองโหมด คำบรรยายในกรอบจึงต้องใช้สีที่อ่านบนขาวได้ ไม่ใช่ --muted */
+.art-frame figcaption { color: var(--on-frame-muted); }
+.work-gallery.gal-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.work-gallery.gal-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.work-gallery.gal-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .work-gallery.gal-cols-2, .work-gallery.gal-cols-3 { grid-template-columns: minmax(0, 1fr); } }
 
 /* ===== โครงการ์ดคงที่ (ไม่ขยายตามเนื้อหา) =====
-   แต่ละส่วนของการ์ดมี "ช่อง" ความสูงตายตัวด้วย grid: ภาพ / ชื่อ (2 บรรทัด) / บทบาท (2 บรรทัด) / ป้าย (1 บรรทัด)
-   ข้อความที่ยาวเกินจะถูกตัดด้วย … ส่วนที่ไม่มี (เช่นไม่มีป้าย) ช่องยังอยู่ ภาพและข้อความของทุกใบจึงตรงกันเสมอ
-   ถ้าเปลี่ยนขนาดฟอนต์ของส่วนไหน ให้ปรับความสูงของช่องนั้นให้เท่ากับ จำนวนบรรทัด × line-height × ขนาดฟอนต์ */
+   แต่ละส่วนของการ์ดมี "ช่อง" ของตัวเองด้วย grid: ภาพ / ชื่อ / บทบาท / ป้าย ภาพและข้อความของทุกใบในแถวจึงตรงกัน
+   ความสูงของช่องมีสองแบบ (ค่าที่ใช้จริงของแบบ subgrid อยู่ในบล็อก "ปรับการจัดวางทั้งเว็บ" ท้ายไฟล์)
+   - .work ทุกจอ และ .thumb บนมือถือ (≤ 720px): subgrid ช่องสูงเท่าใบที่ยาวสุดในแถวเดียวกัน ชื่อบรรทัดเดียวจึงไม่เหลือบรรทัดว่าง
+   - .thumb จอ 721px ขึ้นไป: ความสูงตายตัว ถ้าเปลี่ยนขนาดฟอนต์ของส่วนไหน ให้ปรับช่องนั้นเป็น จำนวนบรรทัด × line-height × ขนาดฟอนต์
+   ชื่อกับบทบาทที่ยาวเกิน 2 บรรทัดถูกตัดด้วย … (ยกเว้นบทบาทของ .thumb จอ ≤ 900px ได้ 3 บรรทัด, ≤ 400px ได้ 4) */
 
-/* การ์ดย่อบนหน้าแรก (.thumb) */
+/* การ์ดย่อบนหน้าแรก (.thumb)
+   721–900px: ชื่อ 2 บรรทัด (2.55rem) บทบาท 3 บรรทัด (3.6rem) ป้าย 1 บรรทัด (1.7rem) ค่าอยู่ท้ายไฟล์
+   901–1199px: ชื่อ 2 บรรทัด (2.55rem) บทบาท 2 บรรทัด (2.4rem) ป้าย 1 บรรทัด (1.7rem)
+   1200px ขึ้นไป: ฟอนต์ใหญ่ขึ้น ชื่อ 1 บรรทัด (1.65rem) บทบาท 2 บรรทัด (2.65rem) ป้าย 1 บรรทัด (1.7rem) */
 .thumb {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -820,6 +902,10 @@ main,
   align-content: start;
 }
 .thumb .ph { grid-row: 1; }
+/* ตรึงแถวไว้ ไม่งั้นการ์ดที่ไม่มีกรอบภาพจะเลื่อนขึ้นไปกินแถวของภาพ */
+.thumb .thumb-title { grid-row: 2; }
+.thumb .thumb-role { grid-row: 3; }
+.thumb .thumb-status { grid-row: 4; }
 .thumb-title,
 .thumb-role {
   display: -webkit-box;
@@ -841,7 +927,8 @@ main,
   text-overflow: ellipsis;
 }
 
-/* การ์ดงานบนหน้า Build / Art (.work) */
+/* การ์ดงานบนหน้า Build / Art (.work)
+   6 แถว: ภาพ / ชื่อ / ปี / บทบาท / ป้าย / ลิงก์ ความสูงมาจาก subgrid ท้ายไฟล์ ค่าตายตัวตรงนี้ถูกทับแล้ว */
 .work {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -929,7 +1016,7 @@ main,
 .art-figs figure { margin: 0; }
 .art-figs img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .art-figs .art-caption { text-align: left; }
-.art-split { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.art-split { display: grid; grid-template-columns: minmax(0, var(--split-w, 14rem)) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .art-split .palette { margin-top: 0; max-width: 32rem; }
 .art-mood { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; max-width: 34rem; }
 .art-mood-item { margin: 0; }
@@ -947,3 +1034,411 @@ main,
 .art-mood-work { color: var(--muted); }
 .art-mood-src { color: var(--muted); text-underline-offset: 3px; }
 @media (max-width: 860px) { .art-cols { grid-template-columns: minmax(0, 1fr); } }
+.art-inline-link { text-underline-offset: 3px; }
+.art-figs .art-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .6rem; }
+.art-card-img { width: 100%; overflow: hidden; border-radius: 8px; background: var(--skeleton); }
+.art-figs .art-card-img img { width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 0; }
+.art-figs .art-card-cap { margin: .6rem 0 0; font-size: .85rem; line-height: 1.55; text-align: left; }
+.art-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 1.25rem; }
+.art-tags .art-chars { margin: 0; }
+.art-tags-label { color: var(--muted); font-size: .9rem; }
+.work-section[id^="art-sec-"] { scroll-margin-top: 4.5rem; }
+/* แก้: กฎ .art-spread .work-section ทับ .art-narrow ทำให้ข้อความไม่แคบลง ต้องระบุให้เจาะจงกว่า */
+@media (min-width: 861px) { .art-narrow, .art-spread .work-section.art-narrow { max-width: 66%; } }
+.art-hero .ph { border-radius: 8px; }
+.art-figs .ph { border-radius: 8px; }
+
+/* ปรับ 10 ธ.ค. 2026 */
+/* ย่อหน้าที่อยู่ติดกันในหัวข้อเดียวกันมีช่องไฟ (เดิมติดกันเป็นก้อน) */
+.work-section p + p, .work-section p + ul, .work-section ul + p { margin-top: .75rem; }
+/* หน้างาน Build: ข้อความทุกชิ้นใช้คอลัมน์อ่านกว้างเท่ากัน เหลือแค่ภาพ แกลเลอรี และกรอบ Figma (.wide) ที่ยื่นเต็ม
+   เดิมความกว้างสลับกัน 3 ระดับ ขอบขวาเด้ง 6 ครั้งตลอดหน้า ตาจึงหาเส้นยึดไม่เจอ และบรรทัดยาวถึง 93 ตัวอักษร
+   45rem ได้ราว 73 ตัวอักษรต่อบรรทัด อยู่ในช่วงที่อ่านสบาย (ปรับ 23 ธ.ค. 2026) */
+body[data-work] .work-detail > h1,
+body[data-work] .work-detail > .work-meta,
+body[data-work] .work-detail > .work-lead,
+body[data-work] .work-detail > .work-jump,
+body[data-work] .work-detail > .work-section:not(.wide),
+body[data-work] .work-detail > .work-cols > .work-section,
+body[data-work] .work-chap > .work-chap-head,
+body[data-work] .work-chap > .work-section:not(.wide),
+/* ส่วนกว้าง (.wide) ในหน้าที่แบ่งเป็นบท: หัวข้อกับข้อความนำอยู่ในคอลัมน์อ่านเหมือนที่อื่น
+   เส้นคั่นเหนือหัวข้อจึงยาวเท่ากันทั้ง 7 ส่วน ส่วนภาพข้างล่างยังยื่นเต็มความกว้างได้ */
+body[data-work] .work-has-chap > .work-section.wide > h2,
+body[data-work] .work-has-chap > .work-section.wide > h2 + p { max-width: 45rem; }
+
+/* หัวบท: หน้ายาวที่มีหัวข้อหลายสิบอัน แบ่งเป็นช่วงๆ ให้รู้ว่าอ่านถึงไหนแล้ว
+   หัวข้อย่อยในบทวาดเป็น h3 ลำดับหัวข้อจึงตรงกับที่ตาเห็น ไม่ใช่ h2 เรียงกันหมดทั้งหน้า */
+.work-chap { margin: 0 0 1rem; }
+.work-chap-head { margin: 3.25rem 0 1.5rem; padding-top: 1.25rem; border-top: 2px solid var(--line);
+  scroll-margin-top: 4.5rem; } /* เว้นที่ให้แถบลิงก์ที่ติดอยู่ด้านบน */
+.work-chap-num { display: block; margin-bottom: .35rem; color: var(--muted);
+  font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+.work-chap-title { margin: 0; font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.25; }
+.work-chap .work-section h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+/* หน้าที่แบ่งเป็นบท: หัวข้อระดับบนที่ไม่ได้อยู่ในบท (กรอบ Figma, แกลเลอรีท้ายหน้า) อยู่ระดับเดียวกับบท
+   จึงใช้เส้นคั่นและขนาดเดียวกัน ขนาดที่ตาเห็นจะได้ตรงกับโครงจริง ไม่ดูเหมือนหัวข้อย่อยที่หลุดออกมา
+   ระยะ 3.25rem เท่าหัวบท (margin ยุบรวมกับ margin ล่างของบล็อกก่อนหน้า ช่องไฟจึงเท่ากันพอดี) */
+.work-has-chap > .work-section > h2 {
+  margin: 3.25rem 0 1.5rem; padding-top: 1.25rem; border-top: 2px solid var(--line);
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.25;
+}
+/* ข้อความนำใต้หัวข้อแบบนี้ไม่ต้องชิดหัวข้อเท่าเดิม */
+.work-has-chap > .work-section > h2 + p { margin-bottom: .9rem; }
+/* ตัวเลขผลสำรวจ: วางเรียงเป็นแถว ตัวเลขอยู่ระดับเดียวกันจึงกวาดตาเทียบได้ในครั้งเดียว
+   (เดิมเรียงลงมาทีละบรรทัดเต็มความกว้าง เหลือที่ว่างด้านขวา 432px) */
+.work-stats { margin: .25rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work-stat { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; align-items: start;
+  padding: .1rem 0 .1rem .9rem; border-left: 2px solid var(--line); }
+@media (max-width: 720px) { .work-stats { grid-template-columns: minmax(0, 1fr); } } /* จอแคบ: เรียงลงมาทีละอัน */
+.work-stat-value { margin: 0; font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text); }
+.work-stat-label { margin: 0; color: var(--muted); line-height: 1.5; }
+/* ภาพที่ไฟล์หาย (หน้า Art) */
+.img-missing { display: flex; align-items: center; justify-content: center; min-height: 8rem; width: 100%; height: 100%; background: var(--skeleton); color: var(--muted); border-radius: 8px; font-size: .85rem; }
+.art-split-main p + p { margin-top: 0; } /* คอลัมน์ขวามีช่องไฟใต้ย่อหน้าอยู่แล้ว */
+
+/* หน้าแรก: ภาพเด่นจอแรก + ข้อมูลสรุปใต้ผลงาน (10 ธ.ค. 2026) */
+.about-art { margin: 0; }
+.about-art img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.hero-note { margin: 0 0 1rem; color: var(--muted); }
+.about-more { margin-top: clamp(2.5rem, 6vw, 4rem); }
+@media (min-width: 721px) {
+  .hero-note { grid-column: 2; grid-row: 5; }
+  .actions { grid-row: 6; }
+}
+/* จอกว้าง: รูปโปรไฟล์ | ข้อความ | ภาพเด่น */
+@media (min-width: 1000px) {
+  .about.has-art { grid-template-columns: 140px minmax(0, 1fr) minmax(0, 22rem); align-items: center; }
+  .about.has-art .avatar { width: 140px; }
+  .about-art { grid-column: 3; grid-row: 1 / span 7; }
+}
+/* จอกลางและมือถือ: ภาพเด่นเป็นแนวนอนใต้ข้อความ (ครอปให้เห็นสองหน้า) */
+@media (min-width: 721px) and (max-width: 999px) {
+  .about-art { grid-column: 2; grid-row: 7; max-width: 32rem; margin-top: .5rem; }
+}
+@media (max-width: 999px) {
+  .about-art img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; }
+}
+@media (max-width: 720px) {
+  .hero-note { grid-column: 1 / -1; margin-bottom: .25rem; }
+  .about-art { grid-column: 1 / -1; order: 11; margin-top: 1.25rem; }
+}
+
+/* ===== หน้าแรกแบบ banner (22 ธ.ค. 2026) ===== */
+.hero { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 8.6; min-height: 340px; margin: clamp(.5rem, 2vw, 1.5rem) 0 0; border-radius: 16px; overflow: hidden; background: #1e1a22; color: #fff; }
+.hero-art { position: absolute; inset: 0; margin: 0; }
+.hero-art picture, .hero-art img { display: block; width: 100%; height: 100%; }
+.hero-art img { object-fit: cover; object-position: 50% 20%; }
+/* ไล่ดำจากซ้ายไปขวา ให้ข้อความอ่านชัด */
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(12, 10, 16, .88) 0%, rgba(12, 10, 16, .65) 35%, rgba(12, 10, 16, .15) 62%, rgba(12, 10, 16, 0) 75%); }
+.hero-text { position: relative; z-index: 1; max-width: 30rem; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem); } /* ข้อความค่อนล่าง ไม่ทับหน้า Vio มาก */
+.hero .kicker, .hero .tagline, .hero .hero-note { color: rgba(255, 255, 255, .78); }
+.hero h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; color: #fff; }
+.hero .tagline { margin: 0 0 .75rem; }
+.hero .hero-note { margin: 0 0 1.25rem; }
+.hero .actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 0; }
+.hero .btn-secondary, .hero .email-text { color: #fff; }
+.hero .email-text:hover, .hero .btn-secondary:hover { color: rgba(255, 255, 255, .8); }
+.hero .sk:empty::before { background: rgba(255, 255, 255, .15); }
+.hero-bio { max-width: 60ch; margin: 1.5rem 0 clamp(2rem, 5vw, 3rem); }
+/* ส่วนข้อมูลเพิ่มเติม: รูปโปรไฟล์ซ้าย ข้อมูลขวา */
+.about-more { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.about-more .section-title { grid-column: 1 / -1; }
+.about-more .avatar-wrap { grid-column: 1; grid-row: 2 / span 2; }
+.about-more .avatar { width: 140px; }
+.about-more .facts { grid-column: 2; grid-row: 2; max-width: none; grid-template-columns: 1fr 1fr; gap: .9rem 2.5rem; }
+.about-more .facts > div { grid-template-columns: 1fr; gap: .1rem; align-content: start; }
+.about-more .facts dt { font-size: .85rem; }
+.about-more .more-info { grid-column: 2; grid-row: 3; max-width: none; }
+/* มือถือ: ภาพแนวตั้งด้านบน ไล่ดำจากล่าง ข้อความอยู่ล่าง */
+@media (max-width: 720px) {
+  .hero { align-items: flex-end; min-height: 0; aspect-ratio: 4 / 5.6; border-radius: 12px; }
+  .hero-art img { object-position: 50% 0%; }
+  .hero-art::after { background: linear-gradient(to top, rgba(12, 10, 16, .95) 0%, rgba(12, 10, 16, .8) 30%, rgba(12, 10, 16, .2) 55%, rgba(12, 10, 16, 0) 70%); }
+  .hero-text { padding: 1.25rem; max-width: none; }
+  .hero h1 { font-size: 1.6rem; }
+  .hero .actions { order: 0; margin-top: 0; }
+  .hero-bio { margin: 1.25rem 0 2rem; }
+  .about-more { grid-template-columns: 88px minmax(0, 1fr); column-gap: 1rem; }
+  .about-more .avatar { width: 88px; }
+  .about-more .avatar-wrap { grid-row: 2; }
+  .about-more .facts { grid-column: 1 / -1; grid-row: 3; grid-template-columns: 1fr; margin-top: 1rem; }
+  .about-more .more-info { grid-column: 1 / -1; grid-row: 4; }
+}
+
+/* จอแคบ: ขยายพื้นที่กดของลิงก์เล็กๆ ให้ถึง 44px กดด้วยนิ้วไม่พลาด (ขนาดตัวอักษรเท่าเดิม) */
+@media (max-width: 720px) {
+  .theme-btn { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo { min-height: 44px; }
+  .email-text,
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .more-info summary { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot ul { gap: 0 1.5rem; }
+  /* ปุ่มกลับ ชิปข้ามส่วน ลิงก์เปิด Figma และที่มาใต้ moodboard: เป็นตัวควบคุมเดี่ยวๆ ไม่ใช่ลิงก์กลางประโยค */
+  .site-nav a,
+  .art-go,
+  .back-link,
+  .work-jump a,
+  .art-jump a,
+  .work-embed-open,
+  .art-mood-src { display: inline-flex; align-items: center; min-height: 44px; }
+  .variant-select { min-height: 44px; }
+}
+
+/* จอแคบ: ปุ่มสลับโหมดเหลือไอคอนกลมอย่างเดียว ข้อความยังอยู่ใน DOM (ซ่อนด้วย clip-path)
+   โปรแกรมอ่านหน้าจอจึงยังอ่านว่าปุ่มนี้ทำอะไร ส่วนคนใช้เมาส์ได้คำอธิบายตอนชี้ค้าง */
+@media (max-width: 520px) {
+  .theme-btn { min-width: 0; width: 44px; height: 44px; padding: 0; gap: 0; }
+  .theme-btn::before { width: 1.15rem; height: 1.15rem; }
+  .theme-btn-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ===== เลย์เอาต์เคสสตัดดี้ (หน้างานที่ตั้ง layout: "case" ใน data.js) =====
+   หัวข้ออยู่คอลัมน์ซ้าย เนื้อหาอยู่คอลัมน์ขวา อ่านแค่หัวข้อฝั่งซ้ายก็จับเรื่องได้
+   1fr + 3rem + 45rem = 1120px พอดีกับความกว้างภาพ ขอบขวาของข้อความจึงตรงกับขอบภาพ */
+@media (min-width: 1181px) {
+  .cs-sec { display: grid; grid-template-columns: minmax(0, 1fr) 45rem; column-gap: 3rem; }
+  .cs-sec > * { grid-column: 2; }
+  /* หัวข้อกินทุกแถวของบท แถวแรกจึงไม่ถูกยืดตามความสูงหัวข้อ (ไม่งั้นย่อหน้าแรกจะห่างจากชิ้นถัดไป) */
+  .cs-sec > .cs-h2 { grid-column: 1; grid-row: 1 / span 20; align-self: start; }
+  .cs-sec > .cs-wide { grid-column: 1 / -1; } /* ภาพ แกลเลอรี กรอบ Figma ยื่นเต็มความกว้าง */
+  /* จอแรก: ใน DOM ผลหลักมาก่อน แล้วดึงข้อมูลบทบาทไปไว้ซ้ายด้วย grid-column
+     มือถือจึงเห็นผลหลักก่อนโดยไม่ต้องสลับลำดับ */
+  .cs-hero > .cs-hero-main { grid-column: 2; grid-row: 1; }
+  .cs-hero > .cs-facts { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 1180px) {
+  .cs-sec > *:not(.cs-wide) { max-width: 45rem; } /* คอลัมน์เดียว ข้อความยังไม่ยาวเกินอ่านสบาย */
+}
+
+.cs-sec { margin: 3.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line);
+  scroll-margin-top: 4.5rem; } /* เว้นที่ให้แถบลิงก์ที่ติดอยู่ด้านบน */
+.cs-hero { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+
+@media (max-width: 720px) { .cs-sec { margin-top: 2.5rem; } }
+
+/* หัวข้อ: แต่ละวลีเป็นกล่อง inline-block ซึ่งเบราว์เซอร์ไม่ตัดข้างใน
+   บรรทัดจึงขึ้นใหม่ได้เฉพาะช่องว่างระหว่างวลีที่ตั้งไว้ใน titleParts (ภาษาไทยไม่มีช่องว่างระหว่างคำ) */
+.cs-h2 { margin: 0 0 1rem; font-size: 1.45rem; line-height: 1.35; }
+.cs-part { display: inline-block; }
+.cs-h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.cs-headline { margin: 0 0 .75rem; font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
+@media (max-width: 720px) { .cs-headline { font-size: 1.4rem; } }
+.cs-lead { margin: 0 0 1rem; }
+.cs-question { font-weight: 700; }
+.cs-note { font-size: .875rem; color: var(--muted); }
+.cs-list { margin: 0; padding-left: 1.2rem; }
+.cs-list li { margin-bottom: .4rem; }
+
+/* ตารางผลหลัก */
+.cs-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.cs-table th, .cs-table td { padding: .55rem .5rem; text-align: left; vertical-align: baseline;
+  border-bottom: 1px solid var(--line); }
+.cs-table th:first-child, .cs-table td:first-child { padding-left: 0; }
+.cs-table thead th { font-size: .875rem; font-weight: 600; color: var(--muted); border-bottom-color: var(--line-strong); }
+.cs-table .cs-num { text-align: right; font-variant-numeric: tabular-nums; }
+.cs-rowname { font-weight: 400; }
+.cs-code { margin-left: .35rem; color: var(--muted); font-size: .875rem; }
+.cs-table tr.is-strong th, .cs-table tr.is-strong td { font-weight: 700; }
+.cs-bar { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; }
+.cs-bar-num { flex: none; font-variant-numeric: tabular-nums; }
+/* แท่งต้องไม่หดตาม flex ไม่งั้นความยาวจะไม่ตรงกับเปอร์เซ็นต์ */
+.cs-bar-track { flex: none; width: 6rem; height: .5rem; border-radius: 999px;
+  background: var(--skeleton); overflow: hidden; }
+.cs-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--line-strong); }
+.cs-table tr.is-strong .cs-bar-fill { background: var(--text); }
+@media (max-width: 720px) {
+  .cs-bar { flex-direction: column; align-items: flex-start; gap: .3rem; } /* ตัวเลขอยู่บนแท่ง */
+  .cs-bar-track { width: 100%; }
+  .cs-code { display: block; margin-left: 0; }
+}
+
+/* ตารางเล็กผลสำรวจ: ไม่ใช้ตัวเลขใหญ่ จะได้ไม่แย่งความเด่นกับผลหลัก */
+.cs-mini { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.cs-mini caption { padding-bottom: .4rem; color: var(--muted); font-size: .875rem; text-align: left; }
+.cs-mini th, .cs-mini td { padding: .4rem .5rem .4rem 0; text-align: left; vertical-align: baseline;
+  border-bottom: 1px solid var(--line); }
+.cs-mini-num { width: 4.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* รายการคำนิยาม: คอลัมน์ซ้ายของจอแรก และตารางสเปกในบทวิธีทำ */
+.cs-facts { margin: 0; font-size: .875rem; }
+.cs-facts dt { margin-top: 1rem; color: var(--muted); }
+.cs-facts dt:first-child { margin-top: 0; }
+.cs-facts dd { margin: .15rem 0 0; }
+.cs-dd-list { margin: .15rem 0 0; padding-left: 1.1rem; }
+.cs-dd-list li { margin-bottom: .1rem; }
+.cs-spec { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .45rem 1rem; margin: 0; font-size: .95rem; }
+.cs-spec dt { color: var(--muted); }
+.cs-spec dd { margin: 0; }
+@media (max-width: 720px) {
+  .cs-spec { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cs-spec dt { margin-top: .7rem; }
+  .cs-spec dt:first-child { margin-top: 0; }
+}
+
+/* ปุ่มกาง: ใช้ details/summary ของเบราว์เซอร์ คีย์บอร์ดจึงใช้ได้เองโดยไม่ต้องเขียน JS */
+.cs-details { border: 1px solid var(--line-strong); border-radius: 10px; }
+.cs-summary { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem .9rem;
+  font-size: .95rem; cursor: pointer; list-style: none; }
+.cs-summary::-webkit-details-marker { display: none; }
+.cs-summary::before { content: ""; flex: none; width: .45rem; height: .45rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s ease; }
+.cs-details[open] .cs-summary::before { transform: rotate(45deg); }
+.cs-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 9px; }
+.cs-details > :not(summary) { margin: 0 .9rem .9rem; }
+.cs-steps { padding-left: 1.3rem; font-size: .95rem; }
+.cs-steps li { margin-bottom: .35rem; }
+@media (prefers-reduced-motion: reduce) { .cs-summary::before { transition: none; } }
+
+/* ตารางองค์ประกอบ: ใช้คอลัมน์เดียวกับทั้งหน้า ภาพ 3 ช่องจึงตรงกับคอลัมน์เนื้อหา */
+.cs-sec > .cs-comps { margin-top: 2.5rem; }
+.cs-comp-row { display: grid; grid-template-columns: minmax(0, 1fr) 45rem; column-gap: 3rem;
+  align-items: start; padding: 1rem 0; border-top: 1px solid var(--line); }
+.cs-comp-head { padding-top: 0; border-top: 0; }
+.cs-comp-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.cs-comp-colhead { font-size: .875rem; color: var(--muted); }
+.cs-comp-name { margin: 0 0 .3rem; font-size: 1.05rem; }
+.cs-comp-text { margin: 0; font-size: .875rem; color: var(--muted); }
+.cs-comp-cell { display: flex; align-items: center; justify-content: center; min-width: 0; }
+/* ช่องภาพเป็นพื้นขาวทั้งสองโหมด เพราะภาพต้นแบบเป็นพื้นขาว */
+.cs-comp-cell.has-img { background: #ffffff; border-radius: 8px; padding: .4rem; }
+.cs-comp-cell.has-img img { display: block; width: auto; height: auto; max-width: 100%; max-height: 7.5rem; }
+.cs-comp-cell.is-text { font-size: .875rem; color: var(--muted); text-align: center; }
+@media (max-width: 1180px) {
+  .cs-comp-row { grid-template-columns: minmax(0, 1fr); row-gap: .75rem; } /* คำอธิบายอยู่เหนือภาพ ภาพยังเรียง 3 ช่องในแถวเดียว */
+}
+
+/* แถบลำดับหน้าจอ: ครอปให้เห็นส่วนบนของภาพ กดแล้วเปิดภาพเต็มในแท็บใหม่ */
+.cs-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cs-flow-item { margin: 0; }
+.cs-flow-crop { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; }
+.cs-flow-crop img { display: block; width: 100%; height: auto; }
+.cs-flow-cap { display: block; margin-top: .45rem; font-size: .875rem; color: var(--muted); }
+.cs-full { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 720px) {
+  .cs-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-full { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ผลหลักสองข้อ */
+.cs-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.cs-point-num { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cs-point-label { margin: .15rem 0 .5rem; font-size: .875rem; color: var(--muted); }
+.cs-point-text { margin: 0; }
+@media (max-width: 720px) { .cs-points { grid-template-columns: minmax(0, 1fr); } }
+
+/* ช่องไฟในบท: คุมด้วย margin-top อย่างเดียว ระยะระหว่างชิ้นจึงเท่ากับค่าที่ตั้งไว้พอดี
+   (กริดไม่ยุบ margin บน-ล่างรวมกันเหมือนบล็อกปกติ ถ้าใส่ทั้งสองด้านระยะจะบวกกันสองชั้น)
+   บล็อกนี้อยู่ท้ายไฟล์เพื่อให้ทับ margin ที่ตั้งไว้ในกฎของแต่ละชิ้นด้านบน */
+.cs-sec > *, .cs-hero-main > * { margin-top: 1rem; margin-bottom: 0; }
+.cs-sec > :nth-child(-n+2), .cs-hero-main > :first-child { margin-top: 0; }
+.cs-sec > .cs-comps { margin-top: 2.5rem; } /* เหนือตารางองค์ประกอบเว้นมากกว่าที่อื่น */
+.cs-sec > .cs-h3 { margin-top: 1.5rem; }
+.cs-sec > .cs-h3 + p { margin-top: .5rem; }
+.cs-sec > .cs-question { margin-top: 1.25rem; }
+.cs-sec > .cs-note { margin-top: .5rem; }
+/* แถบลิงก์ข้ามส่วนกว้างเท่าเส้นคั่นของบท เส้นใต้แถบจะได้ไม่สั้นกว่าเส้นอื่นในหน้า */
+body[data-work] .work-detail.cs-page > .work-jump { max-width: none; }
+
+/* ===== ปรับการจัดวางทั้งเว็บ (ใช้ element เดิมทั้งหมด) =====
+   บล็อกนี้อยู่ท้ายไฟล์เพื่อให้ทับกฎเดิมด้านบน */
+
+/* 1. การ์ดงาน (หน้าแรกและหน้า Build) */
+.work .ph { margin-bottom: .85rem; }
+.thumb .ph { margin-bottom: .7rem; }
+.work-grid { row-gap: .15rem; }
+.work { grid-template-rows: subgrid; grid-row: span 6; row-gap: .15rem; margin-bottom: 1.1rem; }
+@media (min-width: 1200px) { /* แคบกว่านี้ชื่อ Eye-Tracking ขึ้น 2 บรรทัดแล้วทับบทบาท */
+  .thumb-title { font-size: 1rem; font-weight: 500; }
+  .thumb-role { font-size: .875rem; }
+  .thumb { grid-template-rows: auto 1.65rem 2.65rem 1.7rem; }
+  .thumbs { row-gap: 1.25rem; }
+}
+@media (max-width: 720px) {
+  .thumbs { row-gap: .15rem; }
+  .thumb { grid-template-rows: subgrid; grid-row: span 4; row-gap: .15rem; margin-bottom: 1rem; }
+  .thumb .thumb-status { white-space: normal; border-radius: 10px; }
+}
+
+/* 2. งานที่มีกรอบ Figma แนวตั้ง (Taobin, Your Houng) */
+@media (min-width: 1181px) {
+  .work-detail:has(> .wide > .work-embed.portrait) { display: grid; grid-template-columns: 45rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .work-detail:has(> .wide > .work-embed.portrait) > * { grid-column: 1; }
+  .work-detail:has(> .wide > .work-embed.portrait) > .wide { grid-column: 2; grid-row: 4 / span 30; margin: 0; }
+  .work-embed.portrait { margin: 0; max-width: none; }
+}
+.work-section .embed-note { margin-top: .6rem; }
+.work-section > .work-embed-open { display: inline-block; margin-top: .4rem; }
+
+/* 3. หน้า Art: ต้องใช้ !important เพราะ data.js ตั้ง maxWidth ไว้ที่ตัวภาพ */
+@media (min-width: 861px) {
+  .art-flow .art-piece .art-bare,
+  .art-flow .art-piece .art-frame,
+  .art-flow .art-piece .art-row { max-width: 55rem !important; margin-left: auto !important; margin-right: auto !important; }
+}
+
+/* 4. หน้าตัวละครและ Personal Project */
+.art-hero:has(+ .art-hero-caption) { margin-bottom: 0 !important; }
+.art-hero-caption { margin: .5rem auto 2.5rem !important; }
+.art-chars { align-items: center; }
+.art-cols .art-mood { margin-top: .75rem; align-content: start; }
+@media (min-width: 861px) {
+  .art-cols > .work-section { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+}
+@media (max-width: 720px) {
+  .art-figs:has(> .art-card:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* 5. หน้าเนื้อหาสั้น: footer อยู่ก้นจอ */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.top, main, .foot { width: 100%; }
+main { flex: 1 0 auto; }
+
+/* 6. หน้าธีสิส */
+.cs-full { align-items: start; }
+.cs-full figure { margin: 0; min-width: 0; }
+.cs-full img { display: block; width: 100%; height: auto; }
+.cs-full figcaption { margin-top: .5rem; font-size: .875rem; }
+@media (max-width: 1180px) {
+  .cs-sec > .cs-h2 + * { margin-top: .75rem; }
+  .cs-hero > .cs-facts { margin-top: 1.5rem; }
+}
+.cs-page > .work-jump { margin: 1rem 0 0; }
+.cs-page > .cs-proto { margin-top: 0; border-top: 0; }
+.cs-table .cs-num,
+.cs-table thead th:last-child { text-align: left; }
+@media (min-width: 721px) {
+  .cs-table thead th:last-child { width: 20.5rem; }
+  .cs-bar { justify-content: flex-start; gap: .75rem; }
+  .cs-bar-num { width: 3.25rem; }
+  .cs-bar-track { width: 15rem; height: .85rem; border-radius: 2px; background: none; }
+  .cs-bar-fill { border-radius: 2px; }
+}
+
+/* หน้าแรก: banner เตี้ยลง ให้จอแรกเห็นหัวข้อผลงาน */
+@media (min-width: 721px) {
+  .hero { aspect-ratio: auto; height: 400px; min-height: 0; }
+  /* ภาพอยู่ฝั่งขวาไม่ซ้อนใต้ข้อความ จึงเห็นหน้าทั้ง Vio และภาพวาดตัวเอง ขอบซ้ายไล่เข้าพื้นเข้มของ banner */
+  .hero-art { left: 30%; }
+  .hero-art img { object-position: 40% 60%; }
+  .hero-art::after { background: linear-gradient(to right, #1e1a22 0%, rgba(30, 26, 34, .7) 12%, rgba(30, 26, 34, 0) 32%); }
+  .hero-text { padding-bottom: 1.75rem; }
+  .hero-bio { margin: 1.25rem 0 2rem; }
+}
+/* แท็บเล็ต: ที่ไม่พอสองหน้า ให้เห็น Vio เต็มหน้าโดยไม่ทับข้อความ */
+@media (min-width: 721px) and (max-width: 980px) {
+  .hero-art { left: 45%; }
+  .hero-art img { object-position: 12% 60%; }
+}
+/* การ์ดหน้าแรกบนจอแคบ: บทบาทแสดงได้ 3 บรรทัด ไม่ถูกตัด */
+@media (max-width: 900px) { .thumb-role { -webkit-line-clamp: 3; } }
+@media (max-width: 400px) { .thumb-role { -webkit-line-clamp: 4; } } /* จอ 360px ลงไป บทบาทธีสิสยาว 4 บรรทัด */
+@media (min-width: 721px) and (max-width: 900px) { .thumb { grid-template-rows: auto 2.55rem 3.6rem 1.7rem; } }
