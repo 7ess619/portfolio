@@ -56,7 +56,7 @@ window.SITE = {
     ],
   },
   // ใส่ path ไฟล์เรซูเม่ (เช่น "files/resume.pdf") ปุ่มดาวน์โหลดจึงจะขึ้น
-  resume: { label: "ดาวน์โหลดเรซูเม่", href: "" },
+  resume: { label: "ดาวน์โหลดเรซูเม่", href: "files/Indhuon_Teerangkun_Resume_TH.pdf" },
   cta: { label: "ส่งอีเมล", href: "mailto:indhuon.teer@gmail.com" },
   paths: [
     {

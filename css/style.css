@@ -1442,3 +1442,13 @@ main { flex: 1 0 auto; }
 @media (max-width: 900px) { .thumb-role { -webkit-line-clamp: 3; } }
 @media (max-width: 400px) { .thumb-role { -webkit-line-clamp: 4; } } /* จอ 360px ลงไป บทบาทธีสิสยาว 4 บรรทัด */
 @media (min-width: 721px) and (max-width: 900px) { .thumb { grid-template-rows: auto 2.55rem 3.6rem 1.7rem; } }
+/* banner มีปุ่มเรซูเม่เพิ่ม: เส้นขอบเห็นชัดทั้งสองโหมด / มือถือให้สองปุ่มอยู่แถวเดียว และเพิ่มความสูงไม่ให้ชื่อทับหน้าตัวละคร */
+.hero .btn-secondary { border-color: rgba(255, 255, 255, .6); }
+@media (max-width: 720px) {
+  .hero-text { padding-bottom: .75rem; }
+  .hero .actions { gap: .25rem .6rem; }
+  .hero .btn-primary, .hero .btn-secondary { padding-left: 1rem; padding-right: 1rem; }
+}
+@media (max-width: 480px) {
+  .hero { aspect-ratio: 4 / 6.1; }
+}
