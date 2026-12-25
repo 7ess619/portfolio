@@ -1482,3 +1482,12 @@ body[data-art] .work-section > p { max-width: 45rem; }
 }
 /* หน้างาน Art: ลิงก์ของงานชิดซ้ายตรงกับข้อความ */
 body[data-art] .work-section .work-links { padding-left: 0; }
+/* หน้าแรก: ลดช่องไฟ ให้หัวข้อผลงานอยู่ในจอแรก */
+@media (min-width: 721px) {
+  .hero-bio { margin-top: .9rem; }
+  .home-finding { margin: .35rem 0 1.5rem; }
+}
+/* มือถือ: ลิงก์สูงอย่างน้อย 44px */
+@media (max-width: 720px) {
+  .home-finding a, .art-more li a, .work-links a { display: inline-flex; align-items: center; min-height: 44px; }
+}
