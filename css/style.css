@@ -1452,3 +1452,11 @@ main { flex: 1 0 auto; }
 @media (max-width: 480px) {
   .hero { aspect-ratio: 4 / 6.1; }
 }
+/* หน้าแรก: "ดูทั้งหมด" อยู่แถวเดียวกับหัวข้อ */
+.path-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: baseline; }
+.path-head p { grid-column: 1 / -1; }
+.path-head .more { grid-column: 2; grid-row: 1; margin-top: 0; }
+/* หน้าแรก: ข้อมูลเพิ่มเติมเรียง 3 คอลัมน์บนจอกว้าง */
+@media (min-width: 1000px) { .about-more > .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; } }
+/* หน้างาน Art: ย่อหน้ากว้างเท่าหน้างาน Build */
+body[data-art] .work-section > p { max-width: 45rem; }
