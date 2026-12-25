@@ -124,6 +124,16 @@
   }
   moreEl.addEventListener("toggle", setMoreLabel);
   setMoreLabel();
+  // ผลเด่นของธีสิส ใต้ข้อความแนะนำตัว
+  if (A.finding && A.finding.text) {
+    var fd = $("home-finding");
+    fd.textContent = keep(A.finding.text) + " ";
+    var fl = document.createElement("a");
+    fl.href = A.finding.href;
+    fl.textContent = keep(A.finding.label);
+    fd.appendChild(fl);
+    fd.hidden = false;
+  }
   // ภาพเด่นจอแรก
   // ภาพ banner: image = แนวนอน (จอกว้าง) / imageMobile = แนวตั้ง (มือถือ) ไม่มีภาพ = พื้นเข้มอย่างเดียว
   if (A.art && A.art.image) {

@@ -639,6 +639,21 @@
     }
   }
 
+  // ---------- แถบท้ายหน้างาน: คนที่เปิดลิงก์ตรงจะเห็นช่วงฝึกงาน อีเมล และเรซูเม่ ----------
+  if (S.ui.hire) {
+    var hb = el("aside", "hire-bar");
+    hb.appendChild(el("p", "", S.ui.hire));
+    var ha = el("div", "hire-actions");
+    [S.cta, S.resume].forEach(function (b) {
+      if (!b || !b.href) return;
+      var x = el("a", "btn-secondary", b.label);
+      x.href = up(b.href);
+      ha.appendChild(x);
+    });
+    hb.appendChild(ha);
+    document.querySelector("main").appendChild(hb);
+  }
+
   S.links.forEach(function (l) {
     if (!l.href) return;
     var li = document.createElement("li");

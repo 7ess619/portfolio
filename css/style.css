@@ -1460,3 +1460,25 @@ main { flex: 1 0 auto; }
 @media (min-width: 1000px) { .about-more > .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; } }
 /* หน้างาน Art: ย่อหน้ากว้างเท่าหน้างาน Build */
 body[data-art] .work-section > p { max-width: 45rem; }
+/* หน้าแรก: ผลเด่นของธีสิสใต้ข้อความแนะนำตัว */
+.hero-bio:has(+ .home-finding:not([hidden])) { margin-bottom: 0; }
+.home-finding { max-width: 45rem; margin: .6rem 0 2.25rem; font-weight: 500; }
+.home-finding a { color: inherit; text-underline-offset: 4px; white-space: nowrap; }
+/* หน้า Art: รายชื่องานที่ยังไม่มีภาพ */
+.art-more ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.art-more li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: center; min-height: 3rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.art-more li strong { font-weight: 500; }
+.art-more li span, .art-more li em { color: var(--muted); font-size: .95rem; font-style: normal; }
+.art-more li a { color: inherit; text-underline-offset: 4px; }
+/* แถบท้ายหน้างาน: ช่วงฝึกงาน อีเมล เรซูเม่ */
+.hire-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.5rem; margin-top: 3rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.hire-bar p { margin: 0; font-weight: 500; }
+.hire-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.hire-actions .btn-secondary { border-color: var(--line-strong); }
+@media (max-width: 720px) {
+  .art-more li { grid-template-columns: minmax(0, 1fr) auto; }
+  .art-more li span { grid-column: 1 / -1; grid-row: 2; }
+  .hire-actions .btn-secondary { padding-left: 1rem; padding-right: 1rem; }
+}
+/* หน้างาน Art: ลิงก์ของงานชิดซ้ายตรงกับข้อความ */
+body[data-art] .work-section .work-links { padding-left: 0; }

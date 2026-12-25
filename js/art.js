@@ -405,6 +405,31 @@
       items.forEach(function (it) { sec.appendChild(piece(it)); });
       $("groups").appendChild(sec);
     });
+    // งานที่ยังไม่มีภาพ: แสดงเป็นรายชื่อ (ไม่มีกรอบเปล่า) หน้าที่มีเนื้อหาแล้วจึงมีลิงก์
+    var rest = [];
+    A.groups.forEach(function (g) {
+      g.items.forEach(function (it) { if (it.page && !ready(it)) rest.push(it); });
+    });
+    if (rest.length) {
+      var more = el("section", "work-group art-more");
+      more.appendChild(el("h2", "", S.ui.artMore));
+      var mul = el("ul", "");
+      rest.forEach(function (it) {
+        var mli = el("li", "");
+        mli.appendChild(el("strong", "", it.title));
+        mli.appendChild(el("span", "", it.role));
+        if (it.sections && it.sections.length) {
+          var ml = el("a", "", S.ui.detailLink);
+          ml.href = u(it.page);
+          mli.appendChild(ml);
+        } else {
+          mli.appendChild(el("em", "", S.ui.placeholder));
+        }
+        mul.appendChild(mli);
+      });
+      more.appendChild(mul);
+      $("groups").appendChild(more);
+    }
     // แถบลิงก์ข้ามส่วน: แสดงเมื่อมี 2 ส่วนขึ้นไป (ส่วนที่ซ่อนอยู่เพราะยังไม่มีภาพจะไม่ขึ้น)
     if (jumps.length > 1) {
       var nav = el("nav", "art-jump");
@@ -418,6 +443,21 @@
     }
   } else {
     renderDetail();
+  }
+
+  // ---------- แถบท้ายหน้างาน: คนที่เปิดลิงก์ตรงจะเห็นช่วงฝึกงาน อีเมล และเรซูเม่ ----------
+  if (slug && S.ui.hire) {
+    var hb = el("aside", "hire-bar");
+    hb.appendChild(el("p", "", S.ui.hire));
+    var ha = el("div", "hire-actions");
+    [S.cta, S.resume].forEach(function (b) {
+      if (!b || !b.href) return;
+      var x = el("a", "btn-secondary", b.label);
+      x.href = u(b.href);
+      ha.appendChild(x);
+    });
+    hb.appendChild(ha);
+    document.querySelector("main").appendChild(hb);
   }
 
   S.links.forEach(function (l) {

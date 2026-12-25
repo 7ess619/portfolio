@@ -26,6 +26,12 @@ window.SITE = {
       alt: "ภาพวาด Vio ตัวละครตัวแทนของอินทุอร กำลังวาดรูป ข้างภาพวาดอิงตัวจริงของอินทุอร",
     },
     bio: "ฉันเชื่อว่าภาพที่ดีกับหน้าจอที่ดีคือเรื่องเดียวกัน คือการทำให้คนเข้าใจและรู้สึกบางอย่างผ่านสิ่งที่เห็น ธีสิสของฉันศึกษาว่าทิศทางศิลป์ส่งผลต่อการตัดสินใจของผู้ใช้อย่างไร",
+    // ผลเด่นของธีสิส แสดงใต้ข้อความแนะนำตัว (text ว่าง = ไม่แสดง)
+    finding: {
+      text: "ในการทดสอบของธีสิส แบบที่ผู้ใช้ให้คะแนนว่าใช้ง่ายที่สุด กลับเป็นแบบที่ตัดสินใจผิดมากที่สุด",
+      label: "อ่านธีสิส →",
+      href: "build/eye-tracking-research.html",
+    },
     // เพิ่ม/ลบ/สลับลำดับแถวได้อิสระ  ใส่ more: true เพื่อซ่อนไว้ใต้ปุ่ม "ดูเพิ่มเติม"
     facts: [
       {
@@ -63,7 +69,7 @@ window.SITE = {
       title: "Build",
       desc: "UX/UI, front-end และงานฮาร์ดแวร์",
       href: "build.html",
-      // ผลงานตัวอย่างบนหน้าแรก (เรียงใหม่ → เก่า) ใส่ title / image (path ภาพ) / href  และ role (บรรทัดบทบาท) / status (ป้ายสถานะ) ถ้าไม่มีก็เว้นได้
+      // ผลงานตัวอย่างบนหน้าแรก (งานที่มีภาพขึ้นก่อน) ใส่ title / image (path ภาพ) / href  และ role (บรรทัดบทบาท) / status (ป้ายสถานะ) ถ้าไม่มีก็เว้นได้
       items: [
         {
           title: "Eye-Tracking UX Research (ธีสิส)",
@@ -82,20 +88,20 @@ window.SITE = {
           imageAlt: "ต้นแบบ Figma หน้าโปรไฟล์ผู้เล่นและ Deck Showcase",
         },
         {
-          title: "Elementaria Sanctitude",
-          role: "ทีม 5 คน · ออกแบบและประกอบชิ้นงาน",
-          status: "งานเรียน",
-          href: "build/elementaria-sanctitude.html",
-          image: "",
-          imageAlt: "",
-        },
-        {
           title: "Your Houng",
           role: "ทีม 7 คน · ออกแบบโลโก้และธีมสี + ร่วมคิดฟีเจอร์",
           status: "งานเรียน · ต้นแบบ Figma",
           href: "build/your-houng.html",
           image: "img/build/your-houng-cover.webp",
           imageAlt: "ต้นแบบ Figma หน้าเมนูหลักและหน้าเข้าสู่ระบบของแอป",
+        },
+        {
+          title: "Elementaria Sanctitude",
+          role: "ทีม 5 คน · ออกแบบและประกอบชิ้นงาน",
+          status: "งานเรียน",
+          href: "build/elementaria-sanctitude.html",
+          image: "",
+          imageAlt: "",
         },
       ],
     },
@@ -105,6 +111,14 @@ window.SITE = {
       href: "art.html",
       // งาน Art ที่ขึ้นหน้าแรก: เพิ่มได้เมื่อมีภาพจริง (ไม่ใส่ช่องแม่แบบ) ภาพย่อไว้ที่ img/art/
       items: [
+        {
+          title: "Personal Project",
+          role: "Character design · OC 9 ตัว",
+          status: "Fan character · NSR",
+          href: "art/personal-project.html",
+          image: "img/art/personal-project-thumb.webp",
+          imageAlt: "ตัวละคร OC ของอินทุอร ได้แก่ Otty, Victoria และ Capi-Tune",
+        },
         {
           title: "Punchy",
           role: "ตัวละครแมว · ภาพประกอบเล่าเรื่อง + สติกเกอร์ LINE",
@@ -120,14 +134,6 @@ window.SITE = {
           href: "art.html",
           image: "",
           imageAlt: "",
-        },
-        {
-          title: "Personal Project",
-          role: "Character design · OC 9 ตัว",
-          status: "Fan character · NSR",
-          href: "art/personal-project.html",
-          image: "img/art/personal-project-thumb.webp",
-          imageAlt: "ตัวละคร OC ของอินทุอร ได้แก่ Otty, Victoria และ Capi-Tune",
         },
         {
           title: "Drawing Hobby",
@@ -929,7 +935,7 @@ window.SITE = {
                 text: "ชุดสติกเกอร์ LINE ของ Punchy วางขายแล้ว",
               },
             ],
-            links: [], // ใส่ลิงก์ร้านสติกเกอร์ LINE ที่เช็กแล้วว่าเปิดได้จริง
+            links: [{ label: "ดูในร้าน LINE", href: "https://store.line.me/stickershop/product/30444567/th" }],
           },
         ],
       },
@@ -1023,6 +1029,8 @@ window.SITE = {
     detailLink: "ดูรายละเอียด →",
     backBuild: "← Build",
     backArt: "← Art",
+    artMore: "งานอื่นในหมวดนี้",
+    hire: "กำลังหาที่ฝึกงาน · มกราคม – พฤษภาคม 2027", // แถบท้ายหน้างาน
     viewAllImages: "ดูทั้งหมด →",
     jumpLabelPage: "ทางลัดข้ามส่วนในหน้านี้",
     jumpLabel: "ข้ามไปส่วนต่างๆ ของหน้า Art",
