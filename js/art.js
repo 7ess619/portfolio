@@ -32,8 +32,11 @@
     if (!path) return "";
     return /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path) ? path : P + path;
   }
-  function pic(src, alt, lazy) {
+  // size = "กว้าง / สูง" จริงของไฟล์ภาพเป็นพิกเซล: จองที่ไว้ก่อนภาพมา เนื้อหาข้างล่างจึงไม่ถูกดันลง (ไม่ใส่ = ไม่จอง)
+  function pic(src, alt, lazy, size) {
     var im = new Image();
+    var wh = String(size || "").split("/").map(Number);
+    if (wh[0] > 0 && wh[1] > 0) { im.width = wh[0]; im.height = wh[1]; }
     im.alt = alt || "";
     if (lazy !== false) im.loading = "lazy";
     im.decoding = "async";
@@ -70,12 +73,12 @@
       it.row.forEach(function (c) {
         var cell = el("div", "art-row-cell");
         cell.style.flex = (c.ratio || 1) + " 1 0";
-        cell.appendChild(pic(c.image, c.alt));
+        cell.appendChild(pic(c.image, c.alt, true, c.imageSize));
         row.appendChild(cell);
       });
       wrap.appendChild(row);
     } else {
-      wrap.appendChild(pic(cover(it), it.imageAlt || (first && first.alt) || it.title));
+      wrap.appendChild(pic(cover(it), it.imageAlt || (first && first.alt) || it.title, true, it.image && it.imageSize));
     }
     fig.appendChild(wrap);
     var cap = el("figcaption", "art-caption", it.caption || it.title);
@@ -169,7 +172,7 @@
       box.classList.add("art-spread"); // มีภาพกว้าง: ให้ข้อความกว้างเท่าภาพ ไม่แคบเป็นแถบเดียว
       var hero = el("div", "art-hero" + (item.lightFrame ? " art-frame art-pad" : ""));
       if (item.heroMaxWidth) { hero.style.maxWidth = item.heroMaxWidth; hero.style.marginLeft = "auto"; hero.style.marginRight = "auto"; } // เล็กลงแล้วอยู่กึ่งกลาง
-      if (item.image) hero.appendChild(pic(item.image, item.imageAlt, false));
+      if (item.image) hero.appendChild(pic(item.image, item.imageAlt, false, item.imageSize));
       else { var hp = el("div", "ph"); hp.style.aspectRatio = "852 / 320"; hp.textContent = S.ui.placeholder; hero.appendChild(hp); }
       box.appendChild(hero);
       if (item.imageCaption) {
@@ -342,7 +345,7 @@
       pr.classList.add("wide");
       var src = reduceMotion && item.process.still ? item.process.still : item.process.image;
       var pw = el("div", "art-frame art-pad art-process");
-      pw.appendChild(pic(src, item.process.alt));
+      pw.appendChild(pic(src, item.process.alt, true, item.process.imageSize));
       pr.appendChild(pw);
       if (item.process.caption) pr.appendChild(el("p", "art-caption", item.process.caption));
       box.appendChild(pr);
@@ -500,4 +503,13 @@
     label();
   });
   label();
+  // กด Back แล้วเบราว์เซอร์คืนหน้าเดิมจากความจำ: อ่านโหมดที่เลือกล่าสุดใหม่ ไม่งั้นหน้าเก่าค้างโหมดเดิม
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    try {
+      var last = localStorage.getItem("theme");
+      if (last) root.setAttribute("data-theme", last);
+    } catch (err) {}
+    label();
+  });
 })();

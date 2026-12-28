@@ -182,6 +182,7 @@
       var sel = document.createElement("select");
       sel.id = "variant-select";
       sel.className = "variant-select";
+      sel.autocomplete = "off"; // โหลดหน้าใหม่แล้วเริ่มที่แบบแรกเสมอ ให้ตรงกับกรอบ
       variants.forEach(function (v, i) {
         var o = document.createElement("option");
         o.value = String(i);
@@ -197,7 +198,12 @@
       vsec.section.insertBefore(pv, vsec.frame);
       function pick(i) {
         var v = variants[i];
-        vsec.iframe.src = v.embed;
+        // เปลี่ยนด้วยกรอบใหม่ทั้งอัน ไม่แก้ src ของกรอบเดิม
+        // เพราะการแก้ src เพิ่มประวัติของเบราว์เซอร์ กด Back แล้วกรอบจะย้อนแบบแต่ช่องเลือกไม่ย้อนตาม
+        var nf = vsec.iframe.cloneNode(false);
+        nf.src = v.embed;
+        if (vsec.iframe.parentNode) vsec.iframe.parentNode.replaceChild(nf, vsec.iframe);
+        vsec.iframe = nf;
         vsec.open.href = v.figma;
         pv.alt = v.label;
         if (v.preview) { pv.src = up(v.preview); pv.hidden = false; } else { pv.removeAttribute("src"); pv.hidden = true; }
@@ -553,7 +559,7 @@
             (r.cells || []).forEach(function (c) {
               // ช่องที่ไม่มีทั้งภาพและข้อความ = เว้นว่าง ไม่วาดกรอบเปล่า
               var cell = el("div", "cs-comp-cell");
-              if (c.image) { cell.classList.add("has-img"); cell.appendChild(csImg(c.image, c.alt)); }
+              if (c.image) { cell.classList.add("has-img"); var ci = csImg(c.image, c.alt); ci.loading = "eager"; cell.appendChild(ci); }
               else if (c.text) { cell.classList.add("is-text"); cell.appendChild(el("span", "", c.text)); }
               cells.appendChild(cell);
             });
@@ -694,4 +700,13 @@
     label();
   });
   label();
+  // กด Back แล้วเบราว์เซอร์คืนหน้าเดิมจากความจำ: อ่านโหมดที่เลือกล่าสุดใหม่ ไม่งั้นหน้าเก่าค้างโหมดเดิม
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    try {
+      var last = localStorage.getItem("theme");
+      if (last) root.setAttribute("data-theme", last);
+    } catch (err) {}
+    label();
+  });
 })();

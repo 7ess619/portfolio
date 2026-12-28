@@ -594,6 +594,7 @@ window.SITE = {
             desc: "ตัวละคร OC (ตัวละครต้นฉบับของฉัน) 9 ตัว ที่ออกแบบเองให้อยู่ในโลกของเกม No Straight Roads (NSR) ตัวที่มีชุด breakdown (moodboard, concept, costume, references) จะเปิดดูได้ทีละตัวเมื่อทำเสร็จ",
             notice: "Fan character: ตัวละครที่ฉันออกแบบเองให้อยู่ในโลกของเกม No Straight Roads (NSR) โลกและเกมเป็นของเจ้าของต้นฉบับ ส่วนตัวละครและงานออกแบบในหน้านี้เป็นของ อินทุอร ธีรางกูร",
             image: "img/art/personal-project-lineup.webp",
+            imageSize: "2000 / 488", // ขนาดจริงของไฟล์ เปลี่ยนภาพแล้วแก้ตามด้วย
             imageAlt: "ภาพรวมตัวละคร OC 9 ตัวยืนเรียงแถว",
             imageRatio: "2000 / 488",
             caption: "Personal Project · Fan character (NSR) — ตัวละคร OC 9 ตัวที่ฉันออกแบบเองให้อยู่ในโลกของเกม No Straight Roads โลกและเกมเป็นของเจ้าของต้นฉบับ",
@@ -684,6 +685,7 @@ window.SITE = {
                 title: "Victoria Arclight",
                 // หน้า breakdown ตามโครงใน character-breakdown-template.md (ถอดจากสไลด์ ตรวจกับต้นฉบับก่อนปล่อยจริง)
                 image: "img/art/victoria-process-strip.webp",
+                imageSize: "852 / 320", // ขนาดจริงของไฟล์ เปลี่ยนภาพแล้วแก้ตามด้วย
                 heroMaxWidth: "40rem",
                 tagsTitle: "ธีมการออกแบบ",
                 tags: ["การค้นหาตัวเอง", "ดาว 8 แฉก", "ความรัก", "ทะเยอทะยานในบุคลิกอ่อนโยน"],
@@ -861,6 +863,7 @@ window.SITE = {
               title: "ขั้นตอนการวาด lineup",
               caption: "ตั้งแต่ร่าง ตัดเส้น ซิลูเอตต์เงา ไปจนลงสีเสร็จ",
               image: "img/art/personal-project-process.webp",
+              imageSize: "1400 / 341", // ขนาดจริงของไฟล์ เปลี่ยนภาพแล้วแก้ตามด้วย
               still: "img/art/personal-project-process-still.webp",
               alt: "ภาพเคลื่อนไหวแสดงขั้นตอนการวาด lineup ตัวละคร ตั้งแต่ร่างจนลงสีเสร็จ",
             },
@@ -885,11 +888,13 @@ window.SITE = {
             row: [
               {
                 image: "img/art/overall-2023-year-end.webp",
+                imageSize: "1400 / 1945", // ขนาดจริงของไฟล์ เปลี่ยนภาพแล้วแก้ตามด้วย
                 alt: "สรุปงานวาดปี 2023 รายเดือน ตั้งแต่มกราคมถึงพฤศจิกายน",
                 ratio: 0.72,
               },
               {
                 image: "img/art/overall-2025.webp",
+                imageSize: "968 / 670", // ขนาดจริงของไฟล์ เปลี่ยนภาพแล้วแก้ตามด้วย
                 alt: "งานวาดปี 2025 จำนวน 12 ภาพ เรียงเป็นตาราง 4 คอลัมน์ 3 แถว",
                 ratio: 1.44,
               },
@@ -908,6 +913,7 @@ window.SITE = {
             slug: "overall-2018-2023",
             maxWidth: "44rem",
             image: "img/art/overall-2018-2023.webp",
+            imageSize: "2000 / 1417", // ขนาดจริงของไฟล์ เปลี่ยนภาพแล้วแก้ตามด้วย
             imageAlt: "ภาพรวมงานวาด 12 ภาพ ตั้งแต่ปี 2018 ถึง 2023 ครึ่งปีละ 1 ภาพ",
             caption: "ภาพรวมงานวาด 2018–2023 ครึ่งปีละ 1 ภาพ รวม 12 ภาพ เรียงเก่า → ใหม่ จากซ้ายไปขวา แถวบนไปแถวล่าง (ข้อความในภาพเป็นภาษาเกาหลี หมายถึง \"สรุปงานวาด 5 ปี\")",
           },

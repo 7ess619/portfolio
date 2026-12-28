@@ -283,4 +283,13 @@
     label();
   });
   label();
+  // กด Back แล้วเบราว์เซอร์คืนหน้าเดิมจากความจำ: อ่านโหมดที่เลือกล่าสุดใหม่ ไม่งั้นหน้าเก่าค้างโหมดเดิม
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    try {
+      var last = localStorage.getItem("theme");
+      if (last) root.setAttribute("data-theme", last);
+    } catch (err) {}
+    label();
+  });
 })();
